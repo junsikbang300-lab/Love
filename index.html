@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Customize App</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #fff5f7;
+  padding: 20px;
+  margin: 0;
+}
+.container {
+  max-width: 500px;
+  margin: auto;
+}
+h1 {
+  text-align: center;
+  color: #ff4d6d;
+}
+#steps {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 20px;
+}
+.step {
+  flex: 1;
+  padding: 6px;
+  text-align: center;
+  border-radius: 6px;
+  background: #eee;
+  font-size: 12px;
+}
+.step.active {
+  background: #ff4d6d;
+  color: white;
+}
+.panel { display: none; }
+.panel.show { display: block; }
+input, textarea, button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+button {
+  background: #ff4d6d;
+  color: white;
+  border: none;
+}
+#preview img {
+  width: 90px;
+  margin: 5px;
+  border-radius: 8px;
+}
+#result {
+  margin-top: 30px;
+  padding: 15px;
+  background: white;
+  border-radius: 10px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>💖 Customize Gift</h1>
+
+<div id="steps">
+<div class="step active">1</div>
+<div class="step">2</div>
+<div class="step">3</div>
+<div class="step">4</div>
+<div class="step">5</div>
+</div>
+
+<div class="panel show">
+<h3>이름 입력</h3>
+<input id="name" placeholder="상대 이름">
+<button onclick="next()">다음</button>
+</div>
+
+<div class="panel">
+<h3>함께한 날짜</h3>
+<input type="date" id="date">
+<button onclick="calc()">계산</button>
+<p id="days"></p>
+<button onclick="next()">다음</button>
+</div>
+
+<div class="panel">
+<h3>메시지 작성</h3>
+<input id="title" placeholder="제목">
+<textarea id="msg" placeholder="내용"></textarea>
+<button onclick="next()">다음</button>
+</div>
+
+<div class="panel">
+<h3>사진 업로드</h3>
+<input type="file" id="photos" multiple accept="image/*">
+<div id="preview"></div>
+<button onclick="next()">다음</button>
+</div>
+
+<div class="panel">
+<h3>비밀 메시지</h3>
+<textarea id="secret"></textarea>
+<button onclick="generate()">완료</button>
+</div>
+
+<div id="result"></div>
+</div>
+
+<script>
+let step = 0;
+const panels = document.querySelectorAll(".panel");
+const steps = document.querySelectorAll(".step");
+
+function next() {
+  panels[step].classList.remove("show");
+  steps[step].classList.remove("active");
+  step++;
+  panels[step].classList.add("show");
+  steps[step].classList.add("active");
+}
+
+function calc() {
+  let d = new Date(document.getElementById("date").value);
+  let now = new Date();
+  let diff = Math.floor((now - d)/(1000*60*60*24));
+  document.getElementById("days").innerText =
+    "함께한 날: " + diff + "일 💕";
+}
+
+document.getElementById("photos").onchange = e => {
+  let p = document.getElementById("preview");
+  p.innerHTML = "";
+  [...e.target.files].forEach(f => {
+    let img = document.createElement("img");
+    img.src = URL.createObjectURL(f);
+    p.appendChild(img);
+  });
+};
+
+function generate() {
+  let html = `
+  <h2>${title.value} - ${name.value}</h2>
+  <p>${msg.value}</p>
+  <p><b>💌 비밀:</b> ${secret.value}</p>
+  `;
+  document.getElementById("result").innerHTML = html;
+}
+</script>
+
+</body>
+</html>
